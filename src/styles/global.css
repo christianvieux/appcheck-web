@@ -1,0 +1,93 @@
+/* Importing Tailwindcss */
+@import "tailwindcss";
+
+/* Dark Variant */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* DARK THEME */
+.dark {
+    --color-background: #211a13; /* Page background */
+    --color-foreground: #f2f6d0; /* Main text */
+
+    --color-surface: #443627; /* Cards, panels, modals */
+    --color-surface-hover: #5a4632; /* Surface hover */
+    --color-surface-foreground: #f2f6d0; /* Text on surface */
+
+    --color-surface-muted: #352a1e; /* Soft card sections */
+    --color-surface-muted-foreground: #d8cfa6; /* Text on soft sections */
+
+    --color-primary: #d98324; /* Main action */
+    --color-primary-hover: #ee982f; /* Main action hover */
+    --color-primary-foreground: #211a13; /* Text on primary */
+
+    --color-secondary: #efdcab; /* Secondary action */
+    --color-secondary-hover: #f2e4bd; /* Secondary hover */
+    --color-secondary-foreground: #211a13; /* Text on secondary */
+
+    --color-accent: #5a4632; /* Highlights, badges */
+    --color-accent-hover: #6b543d; /* Accent hover */
+    --color-accent-foreground: #f2f6d0; /* Text on accent */
+
+    --color-muted: #352a1e; /* Subtle background */
+    --color-muted-foreground: #c9b98f; /* Helper text */
+
+    --color-border: #5a4632; /* Borders */
+    --color-input: #5a4632; /* Inputs */
+    --color-ring: #d98324; /* Focus ring */
+
+    --color-success: #22c55e; /* Passed */
+    --color-success-hover: #16a34a; /* Passed hover */
+    --color-success-foreground: #102015; /* Text on success */
+
+    --color-warning: #d98324; /* Warning */
+    --color-warning-hover: #ee982f; /* Warning hover */
+    --color-warning-foreground: #211a13; /* Text on warning */
+
+    --color-danger: #ef4444; /* Failed/error */
+    --color-danger-hover: #dc2626; /* Danger hover */
+    --color-danger-foreground: #ffffff; /* Text on danger */
+}
+
+/* LIGHT THEME */
+@theme {
+    --color-background: #f2f6d0; /* Page background */
+    --color-foreground: #443627; /* Main text */
+
+    --color-surface: #efdcab; /* Cards, panels, modals */
+    --color-surface-hover: #e7cc8f; /* Surface hover */
+    --color-surface-foreground: #443627; /* Text on surface */
+
+    --color-surface-muted: #f7edc9; /* Soft card sections */
+    --color-surface-muted-foreground: #6b5946; /* Text on soft sections */
+
+    --color-primary: #d98324; /* Main action */
+    --color-primary-hover: #bd6f1d; /* Main action hover */
+    --color-primary-foreground: #fffaf0; /* Text on primary */
+
+    --color-secondary: #443627; /* Secondary action */
+    --color-secondary-hover: #5a4632; /* Secondary hover */
+    --color-secondary-foreground: #f2f6d0; /* Text on secondary */
+
+    --color-accent: #efdcab; /* Highlights, badges */
+    --color-accent-hover: #e7cc8f; /* Accent hover */
+    --color-accent-foreground: #443627; /* Text on accent */
+
+    --color-muted: #efdcab; /* Subtle background */
+    --color-muted-foreground: #7a664f; /* Helper text */
+
+    --color-border: #d8c28e; /* Borders */
+    --color-input: #d8c28e; /* Inputs */
+    --color-ring: #d98324; /* Focus ring */
+
+    --color-success: #15803d; /* Passed */
+    --color-success-hover: #166534; /* Passed hover */
+    --color-success-foreground: #ffffff; /* Text on success */
+
+    --color-warning: #d98324; /* Warning */
+    --color-warning-hover: #bd6f1d; /* Warning hover */
+    --color-warning-foreground: #fffaf0; /* Text on warning */
+
+    --color-danger: #dc2626; /* Failed/error */
+    --color-danger-hover: #b91c1c; /* Danger hover */
+    --color-danger-foreground: #ffffff; /* Text on danger */
+}
