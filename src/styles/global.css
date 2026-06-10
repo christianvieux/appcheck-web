@@ -1,93 +1,446 @@
-/* Importing Tailwindcss */
+/* ----------------------------- */
+/* Imports                       */
+/* ----------------------------- */
+
+/* Tailwind */
 @import "tailwindcss";
 
-/* Dark Variant */
+/* Animations used by shadcn */
+@import "tw-animate-css";
+
+/* shadcn base styles */
+@import "shadcn/tailwind.css";
+
+/* Fonts */
+@import "@fontsource-variable/noto-sans";
+@import "@fontsource-variable/playfair-display";
+
+/* ----------------------------- */
+/* Dark Mode Variant             */
+/* ----------------------------- */
+
+/*
+    This tells Tailwind:
+
+    dark: classes should activate when .dark exists
+    on html or one of its parents.
+
+    Example:
+    <html class="dark">
+*/
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* DARK THEME */
-.dark {
-    --color-background: #211a13; /* Page background */
-    --color-foreground: #f2f6d0; /* Main text */
+/* ----------------------------- */
+/* Light Theme                   */
+/* ----------------------------- */
 
-    --color-surface: #443627; /* Cards, panels, modals */
-    --color-surface-hover: #5a4632; /* Surface hover */
-    --color-surface-foreground: #f2f6d0; /* Text on surface */
+:root {
+    color-scheme: light;
 
-    --color-surface-muted: #352a1e; /* Soft card sections */
-    --color-surface-muted-foreground: #d8cfa6; /* Text on soft sections */
+    /* ----------------------------- */
+    /* App Tokens                    */
+    /* ----------------------------- */
 
-    --color-primary: #d98324; /* Main action */
-    --color-primary-hover: #ee982f; /* Main action hover */
-    --color-primary-foreground: #211a13; /* Text on primary */
+    /*
+        These are YOUR design tokens.
 
-    --color-secondary: #efdcab; /* Secondary action */
-    --color-secondary-hover: #f2e4bd; /* Secondary hover */
-    --color-secondary-foreground: #211a13; /* Text on secondary */
+        Use these when you want to think in AppCheck terms:
+        background, surface, primary, danger, success, etc.
 
-    --color-accent: #5a4632; /* Highlights, badges */
-    --color-accent-hover: #6b543d; /* Accent hover */
-    --color-accent-foreground: #f2f6d0; /* Text on accent */
+        Do not use these directly in most JSX.
+        Usually use Tailwind classes like bg-background, bg-card,
+        text-muted-foreground, border-border, etc.
+    */
 
-    --color-muted: #352a1e; /* Subtle background */
-    --color-muted-foreground: #c9b98f; /* Helper text */
+    --app-background: #f2f6d0; /* Page background */
+    --app-foreground: #443627; /* Default text */
 
-    --color-border: #5a4632; /* Borders */
-    --color-input: #5a4632; /* Inputs */
-    --color-ring: #d98324; /* Focus ring */
+    --app-surface: #efdcab; /* Cards, panels, modals */
+    --app-surface-hover: #e7cc8f; /* Hover state for surfaces */
+    --app-surface-foreground: #443627; /* Text on surfaces */
 
-    --color-success: #22c55e; /* Passed */
-    --color-success-hover: #16a34a; /* Passed hover */
-    --color-success-foreground: #102015; /* Text on success */
+    --app-surface-muted: #f7edc9; /* Softer nested surfaces */
+    --app-surface-muted-foreground: #6b5946; /* Text on softer surfaces */
 
-    --color-warning: #d98324; /* Warning */
-    --color-warning-hover: #ee982f; /* Warning hover */
-    --color-warning-foreground: #211a13; /* Text on warning */
+    --app-primary: #d98324; /* Main action, brand color */
+    --app-primary-hover: #bd6f1d; /* Main action hover */
+    --app-primary-foreground: #fffaf0; /* Text on primary */
 
-    --color-danger: #ef4444; /* Failed/error */
-    --color-danger-hover: #dc2626; /* Danger hover */
-    --color-danger-foreground: #ffffff; /* Text on danger */
+    --app-secondary: #443627; /* Secondary action */
+    --app-secondary-hover: #5a4632; /* Secondary hover */
+    --app-secondary-foreground: #f2f6d0; /* Text on secondary */
+
+    --app-accent: #efdcab; /* Hover states, menu highlights */
+    --app-accent-hover: #e7cc8f; /* Accent hover */
+    --app-accent-foreground: #443627; /* Text on accent */
+
+    --app-muted: #efdcab; /* Subtle sections */
+    --app-muted-foreground: #7a664f; /* Helper text, placeholders */
+
+    --app-border: #d8c28e; /* Borders and separators */
+    --app-input: #d8c28e; /* Input borders */
+    --app-ring: #d98324; /* Focus ring */
+
+    --app-success: #15803d; /* Passed state */
+    --app-success-hover: #166534; /* Passed hover */
+    --app-success-foreground: #ffffff; /* Text on success */
+
+    --app-warning: #d98324; /* Warning state */
+    --app-warning-hover: #bd6f1d; /* Warning hover */
+    --app-warning-foreground: #fffaf0; /* Text on warning */
+
+    --app-danger: #dc2626; /* Error, failed, destructive */
+    --app-danger-hover: #b91c1c; /* Danger hover */
+    --app-danger-foreground: #ffffff; /* Text on danger */
+
+    /* ----------------------------- */
+    /* shadcn Token Routing          */
+    /* ----------------------------- */
+
+    /*
+        These are the tokens shadcn expects.
+
+        shadcn components use classes like:
+        bg-background
+        text-foreground
+        bg-card
+        text-card-foreground
+        bg-primary
+        text-primary-foreground
+        border-border
+        ring-ring
+
+        So we route shadcn tokens into your AppCheck tokens.
+    */
+
+    --background: var(--app-background); /* Page shell */
+    --foreground: var(--app-foreground); /* Default text */
+
+    --card: var(--app-surface); /* Cards and panels */
+    --card-foreground: var(--app-surface-foreground); /* Text inside cards */
+
+    --popover: var(--app-surface); /* Dropdowns, popovers, menus */
+    --popover-foreground: var(--app-surface-foreground); /* Text inside popovers */
+
+    --primary: var(--app-primary); /* Main actions */
+    --primary-foreground: var(--app-primary-foreground); /* Text on primary */
+
+    --secondary: var(--app-secondary); /* Secondary filled actions */
+    --secondary-foreground: var(--app-secondary-foreground); /* Text on secondary */
+
+    --muted: var(--app-muted); /* Muted sections */
+    --muted-foreground: var(--app-muted-foreground); /* Helper text */
+
+    --accent: var(--app-accent); /* Hover and selected states */
+    --accent-foreground: var(--app-accent-foreground); /* Text on accent */
+
+    --destructive: var(--app-danger); /* Destructive buttons and errors */
+
+    --border: var(--app-border); /* Default border */
+    --input: var(--app-input); /* Input border */
+    --ring: var(--app-ring); /* Focus ring */
+
+    /* ----------------------------- */
+    /* App Extra Tokens              */
+    /* ----------------------------- */
+
+    /*
+        These are extra tokens shadcn does not always provide,
+        but they are useful for your own custom components.
+    */
+
+    --surface: var(--app-surface);
+    --surface-hover: var(--app-surface-hover);
+    --surface-foreground: var(--app-surface-foreground);
+
+    --surface-muted: var(--app-surface-muted);
+    --surface-muted-foreground: var(--app-surface-muted-foreground);
+
+    --success: var(--app-success);
+    --success-hover: var(--app-success-hover);
+    --success-foreground: var(--app-success-foreground);
+
+    --warning: var(--app-warning);
+    --warning-hover: var(--app-warning-hover);
+    --warning-foreground: var(--app-warning-foreground);
+
+    --danger: var(--app-danger);
+    --danger-hover: var(--app-danger-hover);
+    --danger-foreground: var(--app-danger-foreground);
+
+    /* ----------------------------- */
+    /* Chart Tokens                  */
+    /* ----------------------------- */
+
+    /*
+        Used by shadcn chart components.
+
+        In chart config, use:
+        color: "var(--chart-1)"
+
+        In Recharts, use:
+        fill="var(--color-desktop)"
+        after ChartContainer maps it.
+    */
+
+    --chart-1: var(--app-primary);
+    --chart-2: var(--app-secondary);
+    --chart-3: var(--app-muted-foreground);
+    --chart-4: var(--app-warning);
+    --chart-5: var(--app-danger);
+
+    /* ----------------------------- */
+    /* Radius                        */
+    /* ----------------------------- */
+
+    /*
+        Base radius used by shadcn components.
+        Tailwind aliases below create radius-sm, radius-md, etc.
+    */
+
+    --radius: 0.625rem;
+
+    /* ----------------------------- */
+    /* Sidebar Tokens                */
+    /* ----------------------------- */
+
+    /*
+        These are for shadcn Sidebar if you add it later.
+    */
+
+    --sidebar: var(--app-surface);
+    --sidebar-foreground: var(--app-surface-foreground);
+
+    --sidebar-primary: var(--app-primary);
+    --sidebar-primary-foreground: var(--app-primary-foreground);
+
+    --sidebar-accent: var(--app-accent);
+    --sidebar-accent-foreground: var(--app-accent-foreground);
+
+    --sidebar-border: var(--app-border);
+    --sidebar-ring: var(--app-ring);
 }
 
-/* LIGHT THEME */
-@theme {
-    --color-background: #f2f6d0; /* Page background */
-    --color-foreground: #443627; /* Main text */
+/* ----------------------------- */
+/* Dark Theme                    */
+/* ----------------------------- */
 
-    --color-surface: #efdcab; /* Cards, panels, modals */
-    --color-surface-hover: #e7cc8f; /* Surface hover */
-    --color-surface-foreground: #443627; /* Text on surface */
+.dark {
+    color-scheme: dark;
 
-    --color-surface-muted: #f7edc9; /* Soft card sections */
-    --color-surface-muted-foreground: #6b5946; /* Text on soft sections */
+    /*
+        Only redefine the app tokens here.
 
-    --color-primary: #d98324; /* Main action */
-    --color-primary-hover: #bd6f1d; /* Main action hover */
-    --color-primary-foreground: #fffaf0; /* Text on primary */
+        The shadcn tokens above already point to the app tokens,
+        so they automatically update when .dark changes these values.
+    */
 
-    --color-secondary: #443627; /* Secondary action */
-    --color-secondary-hover: #5a4632; /* Secondary hover */
-    --color-secondary-foreground: #f2f6d0; /* Text on secondary */
+    --app-background: #211a13; /* Page background */
+    --app-foreground: #f2f6d0; /* Default text */
 
-    --color-accent: #efdcab; /* Highlights, badges */
-    --color-accent-hover: #e7cc8f; /* Accent hover */
-    --color-accent-foreground: #443627; /* Text on accent */
+    --app-surface: #443627; /* Cards, panels, modals */
+    --app-surface-hover: #5a4632; /* Surface hover */
+    --app-surface-foreground: #f2f6d0; /* Text on surfaces */
 
-    --color-muted: #efdcab; /* Subtle background */
-    --color-muted-foreground: #7a664f; /* Helper text */
+    --app-surface-muted: #352a1e; /* Softer nested surfaces */
+    --app-surface-muted-foreground: #d8cfa6; /* Text on softer surfaces */
 
-    --color-border: #d8c28e; /* Borders */
-    --color-input: #d8c28e; /* Inputs */
-    --color-ring: #d98324; /* Focus ring */
+    --app-primary: #d98324; /* Main action */
+    --app-primary-hover: #ee982f; /* Main action hover */
+    --app-primary-foreground: #211a13; /* Text on primary */
 
-    --color-success: #15803d; /* Passed */
-    --color-success-hover: #166534; /* Passed hover */
-    --color-success-foreground: #ffffff; /* Text on success */
+    --app-secondary: #efdcab; /* Secondary action */
+    --app-secondary-hover: #f2e4bd; /* Secondary hover */
+    --app-secondary-foreground: #211a13; /* Text on secondary */
 
-    --color-warning: #d98324; /* Warning */
-    --color-warning-hover: #bd6f1d; /* Warning hover */
-    --color-warning-foreground: #fffaf0; /* Text on warning */
+    --app-accent: #5a4632; /* Hover states, menu highlights */
+    --app-accent-hover: #6b543d; /* Accent hover */
+    --app-accent-foreground: #f2f6d0; /* Text on accent */
 
-    --color-danger: #dc2626; /* Failed/error */
-    --color-danger-hover: #b91c1c; /* Danger hover */
-    --color-danger-foreground: #ffffff; /* Text on danger */
+    --app-muted: #352a1e; /* Muted sections */
+    --app-muted-foreground: #c9b98f; /* Helper text, placeholders */
+
+    --app-border: #5a4632; /* Borders */
+    --app-input: #5a4632; /* Inputs */
+    --app-ring: #d98324; /* Focus ring */
+
+    --app-success: #22c55e; /* Passed state */
+    --app-success-hover: #16a34a; /* Passed hover */
+    --app-success-foreground: #102015; /* Text on success */
+
+    --app-warning: #d98324; /* Warning */
+    --app-warning-hover: #ee982f; /* Warning hover */
+    --app-warning-foreground: #211a13; /* Text on warning */
+
+    --app-danger: #ef4444; /* Error, failed, destructive */
+    --app-danger-hover: #dc2626; /* Danger hover */
+    --app-danger-foreground: #ffffff; /* Text on danger */
+}
+
+/* ----------------------------- */
+/* Tailwind Token Routing        */
+/* ----------------------------- */
+
+@theme inline {
+    /*
+        Fonts
+    */
+
+    --font-sans: "Noto Sans Variable", sans-serif;
+    --font-heading: "Playfair Display Variable", serif;
+
+    /*
+        These create Tailwind utilities like:
+        bg-background
+        text-foreground
+        bg-card
+        border-border
+        ring-ring
+    */
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /*
+        Extra AppCheck utilities:
+        bg-surface
+        bg-surface-hover
+        text-success
+        bg-warning
+        text-danger
+    */
+
+    --color-surface: var(--surface);
+    --color-surface-hover: var(--surface-hover);
+    --color-surface-foreground: var(--surface-foreground);
+
+    --color-surface-muted: var(--surface-muted);
+    --color-surface-muted-foreground: var(--surface-muted-foreground);
+
+    --color-success: var(--success);
+    --color-success-hover: var(--success-hover);
+    --color-success-foreground: var(--success-foreground);
+
+    --color-warning: var(--warning);
+    --color-warning-hover: var(--warning-hover);
+    --color-warning-foreground: var(--warning-foreground);
+
+    --color-danger: var(--danger);
+    --color-danger-hover: var(--danger-hover);
+    --color-danger-foreground: var(--danger-foreground);
+
+    /*
+        Chart utilities:
+        text-chart-1
+        bg-chart-1
+        fill-chart-1
+    */
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    /*
+        Sidebar utilities:
+        bg-sidebar
+        text-sidebar-foreground
+        border-sidebar-border
+    */
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /*
+        Radius utilities:
+        rounded-sm
+        rounded-md
+        rounded-lg
+        etc.
+    */
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ----------------------------- */
+/* Base Styles                   */
+/* ----------------------------- */
+
+@layer base {
+    /*
+        Makes borders and outlines use your theme tokens by default.
+    */
+
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    /*
+        App font.
+    */
+
+    html {
+        @apply font-sans;
+    }
+
+    /*
+        Main page colors.
+
+        Uses:
+        --background
+        --foreground
+
+        Which are routed to:
+        --app-background
+        --app-foreground
+    */
+
+    body {
+        @apply bg-background text-foreground;
+
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease,
+            border-color 0.3s ease;
+    }
 }
